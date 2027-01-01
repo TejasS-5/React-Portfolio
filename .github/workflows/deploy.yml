@@ -1,5 +1,5 @@
 
-name: Deploy to AWS S3
+name: Deploy Website to AWS S3 and CloudFront
 
 on:
   push:
@@ -8,45 +8,55 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy:
+    name: Build and Deploy
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
-      - name: Checkout Repository
+      # Step 1: Checkout repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
+      # Step 2: Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      # 3. Install dependencies
+      # Step 3: Install dependencies
       - name: Install Dependencies
         run: npm ci
 
-      # 4. Build React application
-      - name: Build React Application
+      # Step 4: Build website
+      - name: Build Website
         run: npm run build
 
-      # 5. Configure AWS credentials
+      # Step 5: Configure AWS credentials using OIDC
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-2
 
-      # 6. Deploy files to S3
-      - name: Deploy to AWS S3
+      # Step 6: Deploy files to S3
+      - name: Deploy to S3
         run: |
-          aws s3 sync dist/ s3://react-portfolio-tvs/ \
-            --delete \
-            --cache-control "no-cache, no-store, must-revalidate"
+          aws s3 sync dist/ s3://portfolio-tvs/ \
+            --delete
 
-      # 7. Deployment confirmation
+      # Step 7: Invalidate CloudFront cache
+      - name: Invalidate CloudFront Cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E3M6J6MTUS8C48\
+            --paths "/*"
+
+      # Step 8: Deployment success
       - name: Deployment Complete
-        run: echo "React website deployed successfully!"
+        run: echo "Website deployed successfully!"
