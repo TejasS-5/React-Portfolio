@@ -17,7 +17,7 @@ export default function App() {
       <p className="badge">Open to new opportunities</p>
       <Logo />
       <h1>Tejas Vinod <span>Sontakke</span></h1>
-      <p className="role">Full-stack developer with a keen interest in cloud computing</p>
+      <p className="role">Aspiring Cloud & DevOps Engineer, learning by building hands-on with AWS and CI/CD</p>
       <p>I build fast, accessible web apps, from the database to the pixel.</p>
       <p className="actions"><a className="btn" href="#projects">View projects</a><a className="btn ghost" href="#contact">Get in touch</a><Summary /></p>
     </div>
@@ -36,7 +36,7 @@ export default function App() {
 
   <section id="cloud" className="wrap">
     <h2>Heading to the cloud</h2>
-    <p className="lead">Cloud computing is where I want to grow. My latest project deploys a static website to AWS S3 with GitHub Actions, and these areas interest me.</p>
+    <p className="lead">Cloud computing is where I want to grow. My latest project deploys a static website to AWS S3 with GitHub Actions and IAM, and these areas interest me.</p>
     <Pipeline />
     <div className="clouds">
       <article><h3>Hosting and deployment</h3><p>Taking an app from my laptop to a public address.</p></article>
