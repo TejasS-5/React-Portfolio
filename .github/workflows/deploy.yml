@@ -32,7 +32,7 @@ jobs:
       - name: Build React Application
         run: npm run build
 
-      # 5. Configure AWS using IAM access keys
+      # 5. Configure AWS credentials
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -40,10 +40,12 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-2
 
-      # 6. Deploy build files to S3
+      # 6. Deploy files to S3
       - name: Deploy to AWS S3
         run: |
-          aws s3 sync dist/ s3://react-portfolio-tvs/ --delete
+          aws s3 sync dist/ s3://react-portfolio-tvs/ \
+            --delete \
+            --cache-control "no-cache, no-store, must-revalidate"
 
       # 7. Deployment confirmation
       - name: Deployment Complete
