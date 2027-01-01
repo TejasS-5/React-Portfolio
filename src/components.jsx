@@ -273,7 +273,7 @@ export function Bento() {
   const tile = "rounded-3xl border border-solid border-[var(--line)] bg-[var(--card)] p-6 transition hover:-translate-y-1 hover:shadow-xl";
   return (
     <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div className={`${tile} sm:col-span-2 !bg-[#0b1736] text-white`}><b>Latest build</b><br />Static website on AWS S3 with GitHub Actions</div>
+      <div className={`${tile} sm:col-span-2 !bg-[#0b1736] text-white`}><b>Latest build</b><br />Static website on AWS S3 with GitHub Actions and IAM</div>
       <div className={tile}><b>Based in</b><br />Nagpur, India</div>
       <div className={tile}><b>Focus</b><br />Full-stack web and cloud</div>
       <div className={`${tile} sm:col-span-2`}><b>Currently</b><br />Open to new opportunities</div>
