@@ -275,7 +275,7 @@ export function Bento() {
     <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div className={`${tile} sm:col-span-2 !bg-[#0b1736] text-white`}><b>Latest build</b><br />Static website on AWS S3 with GitHub Actions and IAM</div>
       <div className={tile}><b>Based in</b><br />Nagpur, India</div>
-      <div className={tile}><b>Focus</b><br />Full-stack web and cloud</div>
+      <div className={tile}><b>Focus</b><br />Cloud, AI & DevOps</div>
       <div className={`${tile} sm:col-span-2`}><b>Currently</b><br />Open to new opportunities</div>
     </div>
   );
