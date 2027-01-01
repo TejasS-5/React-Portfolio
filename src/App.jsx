@@ -72,7 +72,7 @@ export default function App() {
     <Contact />
   </section>
 </main>
-      <footer className="wrap">© {new Date().getFullYear()} Tejas V Sontakke</footer>
+      <footer className="wrap">© {new Date().getFullYear()} Tejas Vinod Sontakke</footer>
     </>
   );
 }
